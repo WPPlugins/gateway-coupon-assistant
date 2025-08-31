@@ -1,0 +1,247 @@
+# Arabic translations for gateway coupon assistant
+# Copyright (C) 2025 amin hosseini
+msgid ""
+msgstr ""
+"Project-Id-Version: Coupon Gateway Assistant 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gateway-coupon-assistant\n"
+"POT-Creation-Date: 2024-01-01 10:00+0000\n"
+"PO-Revision-Date: 2025-08-31 21:40+0330\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Generator: Poedit 3.6\n"
+
+#: gateway-coupon-assistant.php
+msgid "Gateway Coupon Assistant"
+msgstr "مساعد قسائم البوابة"
+
+#: gateway-coupon-assistant.php
+msgid "Create and manage WooCommerce coupons that are only valid for specific payment gateways. Display promotional banners to boost sales."
+msgstr "أنشئ وأدر قسائم WooCommerce صالحة فقط لبوابات دفع معينة. اعرض لافتات ترويجية لزيادة المبيعات."
+
+#: gateway-coupon-assistant.php:40
+msgid "Gateway Coupon Assistant plugin requires WooCommerce to be installed and active."
+msgstr "إضافة مساعد قسائم البوابة تتطلب تثبيت وتفعيل WooCommerce."
+
+#: includes/class-gwcpa-admin.php:18
+msgid "Gateway Restriction"
+msgstr "تقييد بوابة الدفع"
+
+#: includes/class-gwcpa-admin.php:27
+msgid "Please save the coupon first to set gateway restrictions."
+msgstr "يرجى حفظ القسيمة أولاً لتعيين قيود بوابة الدفع."
+
+#: includes/class-gwcpa-admin.php:34
+msgid "Allowed Payment Gateways"
+msgstr "بوابات الدفع المسموح بها"
+
+#: includes/class-gwcpa-admin.php:35
+msgid "This coupon will only be valid for the selected gateways. Leave empty for no restriction."
+msgstr "ستكون هذه القسيمة صالحة فقط للبوابات المحددة. اتركها فارغة لعدم وجود قيود."
+
+#: includes/class-gwcpa-admin.php:38
+msgid "Select one or more gateways..."
+msgstr "اختر بوابة دفع واحدة أو أكثر..."
+
+#: includes/class-gwcpa-admin.php:62
+msgid "Coupon Gateway Settings"
+msgstr "إعدادات مساعد قسائم البوابة"
+
+#: includes/class-gwcpa-admin.php:63
+msgid "Gateway Coupons"
+msgstr "قسائم البوابة"
+
+#: includes/class-gwcpa-admin.php:78
+msgid "Main Banner Content"
+msgstr "محتوى الشعار الرئيسي"
+
+#: includes/class-gwcpa-admin.php:79
+msgid "Banner Display Locations"
+msgstr "مواقع عرض الشعار"
+
+#: includes/class-gwcpa-admin.php:80
+msgid "Error Message Settings"
+msgstr "إعدادات رسالة الخطأ"
+
+#: includes/class-gwcpa-admin.php:81
+msgid "About & Support"
+msgstr "حول ودعم"
+
+#: includes/class-gwcpa-admin.php:87
+msgid "Coupon Code to Display"
+msgstr "رمز القسيمة للعرض"
+
+#: includes/class-gwcpa-admin.php:87
+msgid "Enter the coupon code you want to display in the banner."
+msgstr "أدخل رمز القسيمة الذي تريد عرضه في الشعار."
+
+#: includes/class-gwcpa-admin.php:88
+msgid "Custom Banner Message"
+msgstr "رسالة الشعار المخصصة"
+
+#: includes/class-gwcpa-admin.php:88
+msgid "Use the shortcodes: <code>{gateway_names}</code>, <code>{coupon_amount}</code>, and <code>{coupon_code}</code>."
+msgstr "استخدم الرموز المختصرة: <code>{gateway_names}</code> و <code>{coupon_amount}</code> و <code>{coupon_code}</code>."
+
+#: includes/class-gwcpa-admin.php:88
+msgid "Get {coupon_amount} OFF with code {coupon_code} when you pay with {gateway_names}."
+msgstr "احصل على خصم {coupon_amount} باستخدام الرمز {coupon_code} عند الدفع عبر {gateway_names}."
+
+#: includes/class-gwcpa-admin.php:89
+msgid "Banner Template"
+msgstr "قالب الشعار"
+
+#: includes/class-gwcpa-admin.php:89
+msgid "Style 1 - Classic"
+msgstr "تصميم 1 - كلاسيكي"
+
+#: includes/class-gwcpa-admin.php:89
+msgid "Style 2 - Modern"
+msgstr "تصميم 2 - عصري"
+
+#: includes/class-gwcpa-admin.php:89
+msgid "Style 3 - Flat"
+msgstr "تصميم 3 - مسطح"
+
+#: includes/class-gwcpa-admin.php:90
+msgid "Primary Background Color"
+msgstr "لون الخلفية الأساسي"
+
+#: includes/class-gwcpa-admin.php:91
+msgid "Primary Text Color"
+msgstr "لون النص الأساسي"
+
+#: includes/class-gwcpa-admin.php:92
+msgid "Accent Color"
+msgstr "اللون المميز"
+
+#: includes/class-gwcpa-admin.php:92
+msgid "Used for highlighting parts like the gateway name in \"Style 3 - Flat\"."
+msgstr "يُستخدم لتمييز أجزاء مثل اسم البوابة في \"تصميم 3 - مسطح\"."
+
+#: includes/class-gwcpa-admin.php:96
+msgid "1. Above payment gateways"
+msgstr "1. فوق بوابات الدفع"
+
+#: includes/class-gwcpa-admin.php:96 includes/class-gwcpa-admin.php:98
+msgid "(Checkout page)"
+msgstr "(صفحة الدفع)"
+
+#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99 includes/class-gwcpa-admin.php:101
+msgid "Device Visibility"
+msgstr "عرض على الأجهزة"
+
+#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99 includes/class-gwcpa-admin.php:101
+msgid "All Devices"
+msgstr "كل الأجهزة"
+
+#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99 includes/class-gwcpa-admin.php:101
+msgid "Desktop Only"
+msgstr "سطح المكتب فقط"
+
+#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99 includes/class-gwcpa-admin.php:101
+msgid "Mobile Only"
+msgstr "الجوال فقط"
+
+#: includes/class-gwcpa-admin.php:98
+msgid "2. Below coupon field"
+msgstr "2. أسفل حقل القسيمة"
+
+#: includes/class-gwcpa-admin.php:100
+msgid "3. Above cart totals"
+msgstr "3. فوق إجمالي السلة"
+
+#: includes/class-gwcpa-admin.php:100
+msgid "(Cart page)"
+msgstr "(صفحة السلة)"
+
+#: includes/class-gwcpa-admin.php:104
+msgid "Use the shortcodes <code>{coupon_code}</code> and <code>{gateway_names}</code>."
+msgstr "استخدم الرموز المختصرة &#x200E;<code>{coupon_code}</code>&#x200E; و &#x200E;<code>{gateway_names}</code>&#x200E;."
+
+#: includes/class-gwcpa-admin.php:104
+msgid "Error Message Text"
+msgstr "نص رسالة الخطأ"
+
+#: includes/class-gwcpa-admin.php:104
+msgid "Sorry, the coupon code {coupon_code} is only valid for payment with {gateway_names}."
+msgstr "عذراً، رمز القسيمة {coupon_code} صالح فقط للدفع عبر {gateway_names}."
+
+#: includes/class-gwcpa-admin.php:107
+msgid "How to Use This Plugin"
+msgstr "كيفية استخدام الإضافة"
+
+#: includes/class-gwcpa-admin.php:107
+msgid ""
+"This plugin allows you to create special marketing campaigns by restricting coupons to specific payment gateways. Here is the simple "
+"workflow:"
+msgstr "تسمح لك هذه الإضافة بإنشاء حملات تسويقية خاصة عن طريق تقييد القسائم ببوابات دفع معينة. إليك طريقة العمل البسيطة:"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Go to WooCommerce > Coupons and create or edit a coupon."
+msgstr "اذهب إلى WooCommerce > القسائم وقم بإنشاء أو تحرير قسيمة."
+
+#: includes/class-gwcpa-admin.php:107
+msgid "In the \"Gateway Restriction\" tab, select the payment gateways for which this coupon should be valid."
+msgstr "في علامة التبويب \"تقييد بوابة الدفع\"، حدد بوابات الدفع التي يجب أن تكون هذه القسيمة صالحة لها."
+
+#: includes/class-gwcpa-admin.php:107
+msgid "In the settings on this page, configure the promotional banner to inform your customers about this special offer."
+msgstr "في الإعدادات في هذه الصفحة، قم بتكوين الشعار الترويجي لإعلام عملائك بهذا العرض الخاص."
+
+#: includes/class-gwcpa-admin.php:107
+msgid "About the Creators"
+msgstr "حول المطورين"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Developer:"
+msgstr "المطور:"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "amin hosseini"
+msgstr "أمين حسيني"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Visit Website"
+msgstr "زيارة الموقع"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Designer:"
+msgstr "المصمم:"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "javad darvishi"
+msgstr "جواد درويشي"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Enjoying the plugin?"
+msgstr "هل تستمتع بالإضافة؟"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Please leave us a rating!"
+msgstr "يرجى ترك تقييم لنا!"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Designed with"
+msgstr "صُمم بـ"
+
+#: includes/class-gwcpa-admin.php:107
+msgid "by nooghteh.ir"
+msgstr "بواسطة nooghteh.ir"
+
+#: includes/class-gwcpa-frontend.php:51
+msgctxt "gateway separator"
+msgid "or"
+msgstr "أو"
+
+#: includes/class-gca-frontend.php:145
+msgid "Copied!"
+msgstr "تم النسخ!"
+
+#: includes/class-gca-frontend.php:146
+msgid "Copy Error!"
+msgstr "خطأ في النسخ!"

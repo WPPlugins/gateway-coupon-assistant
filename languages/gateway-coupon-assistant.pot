@@ -1,0 +1,250 @@
+# Copyright (C) 2025 amin hosseini
+# This file is distributed under the same license as the Coupon Gateway Assistant plugin.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: gateway-coupon-assistant 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gateway-coupon-assistant\n"
+"POT-Creation-Date: 2025-08-31 21:40+0330\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Domain: gateway-coupon-assistant\n"
+
+#: gateway-coupon-assistant.php:40
+msgid "Gateway Coupon Assistant plugin requires WooCommerce to be installed and active."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:18
+msgid "Gateway Restriction"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:27
+msgid "Please save the coupon first to set gateway restrictions."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:34
+msgid "Allowed Payment Gateways"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:35
+msgid ""
+"This coupon will only be valid for the selected gateways. Leave empty for no restriction."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:38
+msgid "Select one or more gateways..."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:62
+msgid "Coupon Gateway Settings"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:63
+msgid "Gateway Coupons"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:78
+msgid "Main Banner Content"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:79
+msgid "Banner Display Locations"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:80
+msgid "Error Message Settings"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:81
+msgid "About & Support"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:87
+msgid "Coupon Code to Display"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:87
+msgid "Enter the coupon code you want to display in the banner."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:88
+msgid "Custom Banner Message"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:88
+msgid ""
+"Use the shortcodes: <code>{gateway_names}</code>, <code>{coupon_amount}</code>, and "
+"<code>{coupon_code}</code>."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:88
+msgid "Get {coupon_amount} OFF with code {coupon_code} when you pay with {gateway_names}."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:89
+msgid "Banner Template"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:89
+msgid "Style 1 - Classic"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:89
+msgid "Style 2 - Modern"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:89
+msgid "Style 3 - Flat"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:90
+msgid "Primary Background Color"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:91
+msgid "Primary Text Color"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:92
+msgid "Accent Color"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:92
+msgid "Used for highlighting parts like the gateway name in \"Style 3 - Flat\"."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:96
+msgid "1. Above payment gateways"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:96 includes/class-gwcpa-admin.php:98
+msgid "(Checkout page)"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99
+#: includes/class-gwcpa-admin.php:101
+msgid "Device Visibility"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99
+#: includes/class-gwcpa-admin.php:101
+msgid "All Devices"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99
+#: includes/class-gwcpa-admin.php:101
+msgid "Desktop Only"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99
+#: includes/class-gwcpa-admin.php:101
+msgid "Mobile Only"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:98
+msgid "2. Below coupon field"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:100
+msgid "3. Above cart totals"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:100
+msgid "(Cart page)"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:104
+msgid "Error Message Text"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:104
+msgid "Use the shortcodes <code>{coupon_code}</code> and <code>{gateway_names}</code>."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:104
+msgid "Sorry, the coupon code {coupon_code} is only valid for payment with {gateway_names}."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "How to Use This Plugin"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid ""
+"This plugin allows you to create special marketing campaigns by restricting coupons to "
+"specific payment gateways. Here is the simple workflow:"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Go to WooCommerce > Coupons and create or edit a coupon."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid ""
+"In the \"Gateway Restriction\" tab, select the payment gateways for which this coupon "
+"should be valid."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid ""
+"In the settings on this page, configure the promotional banner to inform your customers "
+"about this special offer."
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "About the Creators"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Developer:"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "amin hosseini"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Visit Website"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Designer:"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "javad darvishi"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Enjoying the plugin?"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Please leave us a rating!"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "Designed with"
+msgstr ""
+
+#: includes/class-gwcpa-admin.php:107
+msgid "by nooghteh.ir"
+msgstr ""
+
+#: includes/class-gwcpa-frontend.php:51
+msgctxt "gateway separator"
+msgid "or"
+msgstr ""
+
+#: includes/class-gwcpa-frontend.php:145
+msgid "Copied!"
+msgstr ""
+
+#: includes/class-gwcpa-frontend.php:146
+msgid "Copy Error!"
+msgstr ""
