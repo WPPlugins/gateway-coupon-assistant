@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Coupon Gateway Assistant 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gateway-coupon-assistant\n"
 "POT-Creation-Date: 2024-01-01 10:00+0000\n"
-"PO-Revision-Date: 2025-08-31 21:40+0330\n"
+"PO-Revision-Date: 2025-09-01 19:52+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -245,3 +245,15 @@ msgstr "تم النسخ!"
 #: includes/class-gca-frontend.php:146
 msgid "Copy Error!"
 msgstr "خطأ في النسخ!"
+
+#: includes/class-gwcpa-admin.php:59
+msgid "Discount Cap"
+msgstr "الحد الأقصى للخصم"
+
+#: includes/class-gwcpa-admin.php:60
+msgid "No limit"
+msgstr "بلا حدود"
+
+#: includes/class-gwcpa-admin.php:61
+msgid "Set a maximum discount amount for this percentage coupon. Leave blank for no limit."
+msgstr "عين الحد الأقصى لمبلغ الخصم لهذه القسيمة المئوية. اتركه فارغاً لعدم وجود حد."

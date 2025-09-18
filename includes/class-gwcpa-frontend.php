@@ -8,6 +8,7 @@ class GWCPA_Frontend {
         add_action( 'woocommerce_before_calculate_totals', [ $this, 'revalidate_and_remove_on_update' ], 100 );
         add_action( 'woocommerce_review_order_before_payment', [ $this, 'display_banner_location_1' ] );
         add_action( 'woocommerce_before_checkout_form', [ $this, 'display_banner_location_2' ], 5 );
+        add_filter( 'woocommerce_coupon_get_discount_amount', [ $this, 'apply_discount_cap' ], 10, 5 );
         add_action( 'woocommerce_before_cart_totals', [ $this, 'display_banner_location_3' ] );
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ] );
     }
@@ -75,6 +76,21 @@ class GWCPA_Frontend {
         }
         
         return str_replace(array_keys($replacements), array_values($replacements), $error_template );
+    }
+
+     
+    public function apply_discount_cap( $discount, $discounting_amount, $cart_item, $single, $coupon ) {
+        if ( ! $coupon->is_type('percent') ) {
+            return $discount;
+        }
+        
+        $discount_cap = $coupon->get_meta('_gwcpa_discount_cap');
+
+        if ( is_numeric( $discount_cap ) && $discount_cap > 0 && $discount > $discount_cap ) {
+            return (float) $discount_cap; 
+        }
+
+        return $discount; 
     }
 
     public function display_banner_location_1() {

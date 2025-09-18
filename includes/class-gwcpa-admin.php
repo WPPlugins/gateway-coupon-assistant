@@ -13,53 +13,92 @@ class GWCPA_Admin {
     }
 
 
-    public function add_coupon_data_tab( $tabs ) {
-        $tabs['gateway_restriction'] = array('label' => __( 'Gateway Restriction', 'gateway-coupon-assistant' ), 'target' => 'gateway_restriction_coupon_data', 'class'  => 'gateway_restriction_coupon_data');
-        return $tabs;
+
+public function add_coupon_data_tab( $tabs ) {
+    $tabs['gateway_restriction'] = array(
+        'label'  => __( 'Gateway Restriction', 'gateway-coupon-assistant' ),
+        'target' => 'gwcpa_coupon_data',
+        'class'  => 'gwcpa_coupon_data',
+    );
+    return $tabs;
+}
+
+public function add_coupon_data_panel() {
+    wp_nonce_field( 'gwcpa_save_coupon_data_action', 'gwcpa_coupon_data_nonce' );
+    global $post;
+    $coupon_id = $post->ID;
+    
+    echo '<div id="gwcpa_coupon_data" class="panel woocommerce_options_panel hidden">';
+    
+    echo '<div class="options_group">';
+    if ( ! $coupon_id ) {
+        echo '<p>' . esc_html__( 'Please save the coupon first to set restrictions.', 'gateway-coupon-assistant' ) . '</p>';
+    } else {
+        $payment_gateways = WC()->payment_gateways->get_available_payment_gateways(); $gateway_options  = [];
+        if ( $payment_gateways ) { foreach ( $payment_gateways as $gateway ) { $gateway_options[ $gateway->id ] = $gateway->get_title(); } }
+        woocommerce_wp_select(array(
+            'id' => GWCPA_META_KEY, 'name' => GWCPA_META_KEY . '[]', 'label' => __( 'Allowed Payment Gateways', 'gateway-coupon-assistant' ),
+            'description' => __( 'This coupon will only be valid for the selected gateways. Leave empty for no restriction.', 'gateway-coupon-assistant' ),
+            'desc_tip' => true, 'class' => 'wc-enhanced-select', 'style' => 'width: 50%;', 'options' => $gateway_options,
+            'value' => get_post_meta( $coupon_id, GWCPA_META_KEY, true ),
+            'custom_attributes' => [ 'multiple' => 'multiple', 'data-placeholder' => __( 'Select one or more gateways...', 'gateway-coupon-assistant' ) ]
+        ));
+    }
+    echo '</div>';
+
+    echo '<div class="options_group gwcpa_discount_cap_wrapper">';
+    woocommerce_wp_text_input( array(
+        'id'          => '_gwcpa_discount_cap',
+        'label'       => __( 'Discount Cap', 'gateway-coupon-assistant' ) . ' (' . get_woocommerce_currency_symbol() . ')',
+        'placeholder' => __( 'No limit', 'gateway-coupon-assistant' ),
+        'description' => __( 'Set a maximum discount amount for this percentage coupon. Leave blank for no limit.', 'gateway-coupon-assistant' ),
+        'desc_tip'    => true,
+        'type'        => 'number',
+        'custom_attributes' => array(
+            'step' 	=> 'any',
+            'min'	=> '0'
+        )
+    ) );
+    echo '</div>';
+    
+    echo '</div>';
+    
+    ?>
+    <script type="text/javascript">
+        jQuery(document).ready(function($) {
+            function toggleDiscountCapField() {
+                if ( $('select#discount_type').val() === 'percent' ) {
+                    $('.gwcpa_discount_cap_wrapper').show();
+                } else {
+                    $('.gwcpa_discount_cap_wrapper').hide();
+                }
+            }
+            toggleDiscountCapField();
+            $('select#discount_type').on('change', toggleDiscountCapField);
+        });
+    </script>
+    <?php
+}
+
+public function save_coupon_tab_data( $post_id ) {
+    if ( ! isset( $_POST['gwcpa_coupon_data_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['gwcpa_coupon_data_nonce'] ), 'gwcpa_save_coupon_data_action' ) ) {
+        return;
+    }
+    
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+    $gateways = isset( $_POST[ GWCPA_META_KEY ] ) ? wp_unslash( (array) $_POST[ GWCPA_META_KEY ] ) : [];
+    $sanitized_gateways = array_map( 'sanitize_text_field', $gateways );
+    if ( ! empty( $sanitized_gateways ) ) { 
+        update_post_meta( $post_id, GWCPA_META_KEY, $sanitized_gateways ); 
+    } else { 
+        delete_post_meta( $post_id, GWCPA_META_KEY ); 
     }
 
-    public function add_coupon_data_panel() {
-        wp_nonce_field( 'gwcpa_save_coupon_tab_data_action', 'gwcpa_coupon_tab_nonce' );
-        
-        global $post;
-        $coupon_id = $post->ID;
-        
-        echo '<div id="gateway_restriction_coupon_data" class="panel woocommerce_options_panel hidden">';
-        if ( ! $coupon_id ) {
-            echo '<div class="options_group"><p>' . esc_html__( 'Please save the coupon first to set gateway restrictions.', 'gateway-coupon-assistant' ) . '</p></div>';
-        } else {
-            echo '<div class="options_group">';
-            $payment_gateways = WC()->payment_gateways->get_available_payment_gateways(); $gateway_options  = [];
-            if ( $payment_gateways ) { foreach ( $payment_gateways as $gateway ) { $gateway_options[ $gateway->id ] = $gateway->get_title(); } }
-            woocommerce_wp_select(array(
-                'id' => GWCPA_META_KEY, 'name' => GWCPA_META_KEY . '[]', 'label' => __( 'Allowed Payment Gateways', 'gateway-coupon-assistant' ),
-                'description' => __( 'This coupon will only be valid for the selected gateways. Leave empty for no restriction.', 'gateway-coupon-assistant' ),
-                'desc_tip' => true, 'class' => 'wc-enhanced-select', 'style' => 'width: 50%;', 'options' => $gateway_options,
-                'value' => get_post_meta( $coupon_id, GWCPA_META_KEY, true ),
-                'custom_attributes' => [ 'multiple' => 'multiple', 'data-placeholder' => __( 'Select one or more gateways...', 'gateway-coupon-assistant' ) ]
-            ));
-            echo '</div>';
-        }
-        echo '</div>';
+    if ( isset( $_POST['_gwcpa_discount_cap'] ) ) {
+        $discount_cap = '' === $_POST['_gwcpa_discount_cap'] ? '' : wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['_gwcpa_discount_cap'] ) ) );
+        update_post_meta( $post_id, '_gwcpa_discount_cap', $discount_cap );
     }
-
-    public function save_coupon_tab_data( $post_id ) {
-        // 1. Verify nonce for security
-        if ( ! isset( $_POST['gwcpa_coupon_tab_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['gwcpa_coupon_tab_nonce'] ), 'gwcpa_save_coupon_tab_data_action' ) ) {
-            return;
-        }
-        
-        // 2. Unslash and sanitize the input
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The value is sanitized in the next line using array_map.
-        $gateways = isset( $_POST[ GWCPA_META_KEY ] ) ? wp_unslash( (array) $_POST[ GWCPA_META_KEY ] ) : [];
-        $sanitized_gateways = array_map( 'sanitize_text_field', $gateways );
-        
-        if ( ! empty( $sanitized_gateways ) ) { 
-            update_post_meta( $post_id, GWCPA_META_KEY, $sanitized_gateways ); 
-        } else { 
-            delete_post_meta( $post_id, GWCPA_META_KEY ); 
-        }
-    }
+}
 
     public function add_options_page() {
         add_submenu_page('woocommerce', __( 'Coupon Gateway Settings', 'gateway-coupon-assistant' ), __( 'Gateway Coupons', 'gateway-coupon-assistant' ), 'manage_woocommerce', 'gateway-coupon-assistant-settings', [ $this, 'render_options_page' ]);

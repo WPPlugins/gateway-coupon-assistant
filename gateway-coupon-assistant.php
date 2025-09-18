@@ -3,7 +3,7 @@
  * Plugin Name:       Gateway Coupon Assistant
  * Plugin URI:        https://wordpress.org/plugins/gateway-coupon-assistant/
  * Description:       Create and manage WooCommerce coupons that are only valid for specific payment gateways. Display promotional banners to boost sales.
- * Version:           1.0.0 
+ * Version:           1.1.0 
  * Requires Plugins: woocommerce
  * Author:            amin hosseini
  * Author URI:        https://profiles.wordpress.org/aminh19/
@@ -14,7 +14,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'GWCPA_VERSION', '1.0.0' );
+define( 'GWCPA_VERSION', '1.1.0' );
 define( 'GWCPA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GWCPA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GWCPA_META_KEY', '_gwcpa_payment_gateways' );

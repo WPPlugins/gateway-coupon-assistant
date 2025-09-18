@@ -2,7 +2,7 @@
 Contributors: aminh19
 Tags: payment gateway coupon, woocommerce discount, gateway specific discount, conditional coupon, marketing
 Tested up to: 6.8
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -23,8 +23,6 @@ The plugin seamlessly integrates with the native WooCommerce coupon system, addi
 *   **Advanced Banner Control:** Control where each banner appears (cart, checkout) and set visibility for different devices (desktop/mobile).
 *   **Smart Validation:** If a customer applies a valid coupon and then switches to an invalid payment gateway, the coupon is automatically removed, and a clear notification is displayed.
 *   **Highly Customizable:** Change banner templates, colors, and messages directly from the settings page.
-*   **Lightweight & Secure:** Built with WordPress best practices, ensuring security and performance without external libraries.
-*   **Translation Ready:** Fully translatable into any language.
 
 == Installation ==
 
@@ -72,6 +70,10 @@ That's it! The plugin will now automatically validate the coupon against the cus
 
 == Frequently Asked Questions ==
 
+= Can I set a maximum discount amount for percentage coupons with this plugin? =
+
+Yes! As of version 1.1.0, you can set a "Discount Cap" for any coupon that uses the "Percentage discount" type. Simply go to the "Gateway Restriction" tab when editing a coupon, and you will find the field to set a maximum limit for the discount amount. This field will only appear for percentage-based coupons.
+
 = Does this plugin work with any payment gateway? =
 
 Yes, it automatically detects all active payment gateways in your WooCommerce store and lists them in the restriction settings.
@@ -92,10 +94,15 @@ The plugin intelligently re-validates the cart. If the new payment method is not
 
 == Changelog ==
 
+= 1.1.0 =
+*   **New Feature:** Added a "Discount Cap" field for **"Percentage discount"** type coupons. You can now set a maximum discount amount to prevent excessive discounts.
+*   **Enhancement:** The "Discount Cap" field is conveniently located in the "Gateway Restriction" tab.
+*   **Enhancement:** The field is context-aware and only appears when the "Percentage discount" type is selected in the "General" tab.
+
 = 1.0.0 =
 *   Initial release.
 
 == Upgrade Notice ==
 
-= 1.0.0 =
-*   The first stable version of Gateway Coupon Assistant. Enjoy!
+= 1.1.0 =
+*   This version introduces a new feature: Discount Cap for "Percentage discount" coupons. No action is required after updating
