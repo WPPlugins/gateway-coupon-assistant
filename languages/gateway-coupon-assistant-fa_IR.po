@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: gateway-coupon-assistant 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gateway-coupon-assistant\n"
 "POT-Creation-Date: 2024-01-01 10:00+0000\n"
-"PO-Revision-Date: 2025-09-01 19:52+0330\n"
+"PO-Revision-Date: 2025-10-20 20:39+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fa_IR\n"
@@ -258,3 +258,27 @@ msgstr "بدون محدودیت"
 #: includes/class-gwcpa-admin.php:61
 msgid "Set a maximum discount amount for this percentage coupon. Leave blank for no limit."
 msgstr "یک سقف مبلغ برای این کوپن درصدی تعیین کنید. برای عدم محدودیت، خالی بگذارید."
+
+#: includes/class-gwcpa-frontend.php:213
+msgid "Applying..."
+msgstr "در حال اعمال..."
+
+#: includes/class-gwcpa-frontend.php:214
+msgid "Applied!"
+msgstr "اعمال شد!"
+
+#: includes/class-gwcpa-frontend.php:215
+msgid "Error!"
+msgstr "خطا!"
+
+#: includes/class-gwcpa-frontend.php:21
+msgid "Invalid request."
+msgstr "درخواست نامعتبر است."
+
+#: includes/class-gwcpa-frontend.php:26
+msgid "Coupon code already applied!"
+msgstr "کد تخفیف قبلاً اعمال شده است!"
+
+#: includes/class-gwcpa-frontend.php:32
+msgid "Coupon applied successfully!"
+msgstr "کوپن با موفقیت اعمال شد!"

@@ -6,11 +6,27 @@ class GWCPA_Frontend {
     public function __construct() {
         add_filter( 'woocommerce_coupon_is_valid', [ $this, 'validate_coupon_on_apply' ], 20, 2 );
         add_action( 'woocommerce_before_calculate_totals', [ $this, 'revalidate_and_remove_on_update' ], 100 );
+        add_filter( 'woocommerce_coupon_get_discount_amount', [ $this, 'apply_discount_cap' ], 10, 5 );
         add_action( 'woocommerce_review_order_before_payment', [ $this, 'display_banner_location_1' ] );
         add_action( 'woocommerce_before_checkout_form', [ $this, 'display_banner_location_2' ], 5 );
-        add_filter( 'woocommerce_coupon_get_discount_amount', [ $this, 'apply_discount_cap' ], 10, 5 );
         add_action( 'woocommerce_before_cart_totals', [ $this, 'display_banner_location_3' ] );
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ] );
+        add_action( 'wp_ajax_gwcpa_apply_coupon', [ $this, 'ajax_apply_coupon' ] );
+        add_action( 'wp_ajax_nopriv_gwcpa_apply_coupon', [ $this, 'ajax_apply_coupon' ] );
+    }
+    
+    public function ajax_apply_coupon() {
+        check_ajax_referer( 'gwcpa-nonce', 'security' );
+        if ( ! function_exists('WC') || empty($_POST['coupon_code']) ) {
+            wp_send_json_error();
+        }
+        $coupon_code = sanitize_text_field( wp_unslash( $_POST['coupon_code'] ) );
+        if ( WC()->cart->apply_coupon( $coupon_code ) ) {
+            wp_send_json_success();
+        } else {
+            wp_send_json_error(); 
+        }
+        wp_die();
     }
 
     public function validate_coupon_on_apply( $is_valid, $coupon ) {
@@ -49,64 +65,55 @@ class GWCPA_Frontend {
     }
     
     public function get_validation_error_message($coupon, $with_html = true) {
-        $settings = get_option('gateway_coupon_assistant_settings', []);
+        $settings = get_option(GWCPA_OPTION_NAME, []);
         $default_error = __( 'Sorry, the coupon code {coupon_code} is only valid for payment with {gateway_names}.', 'gateway-coupon-assistant' );
         $error_template = !empty($settings['validation_error_message']) ? $settings['validation_error_message'] : $default_error;
-        
         $required_gateways = $coupon->get_meta(GWCPA_META_KEY);
         $gateways_db = WC()->payment_gateways->payment_gateways();
         $gateway_names = [];
         foreach ( (array) $required_gateways as $gateway_id ) {
             if(isset($gateways_db[$gateway_id])) $gateway_names[] = $gateways_db[$gateway_id]->get_title();
         }
-        
         $separator = ' ' . _x('or', 'gateway separator', 'gateway-coupon-assistant') . ' ';
         $gateway_names_str = implode( $separator, $gateway_names );
-
         if ($with_html) {
-            $replacements = [
-                '{coupon_code}'   => '<code>' . esc_html($coupon->get_code()) . '</code>',
-                '{gateway_names}' => '<strong>' . esc_html($gateway_names_str) . '</strong>',
-            ];
+            $replacements = ['{coupon_code}'   => '<code>' . esc_html($coupon->get_code()) . '</code>', '{gateway_names}' => '<strong>' . esc_html($gateway_names_str) . '</strong>'];
         } else {
-            $replacements = [
-                '{coupon_code}'   => esc_html($coupon->get_code()),
-                '{gateway_names}' => esc_html($gateway_names_str),
-            ];
+            $replacements = ['{coupon_code}'   => esc_html($coupon->get_code()), '{gateway_names}' => esc_html($gateway_names_str)];
         }
-        
         return str_replace(array_keys($replacements), array_values($replacements), $error_template );
     }
 
-     
     public function apply_discount_cap( $discount, $discounting_amount, $cart_item, $single, $coupon ) {
         if ( ! $coupon->is_type('percent') ) {
             return $discount;
         }
-        
         $discount_cap = $coupon->get_meta('_gwcpa_discount_cap');
-
         if ( is_numeric( $discount_cap ) && $discount_cap > 0 && $discount > $discount_cap ) {
             return (float) $discount_cap; 
         }
-
         return $discount; 
     }
 
     public function display_banner_location_1() {
-        $settings = get_option( 'gateway_coupon_assistant_settings', [] ); if ( empty( $settings['location_1_enabled'] ) ) return;
+        $settings = get_option( GWCPA_OPTION_NAME, [] ); 
+        if ( empty( $settings['location_1_enabled'] ) ) return;
         $visibility = isset($settings['location_1_visibility']) ? $settings['location_1_visibility'] : 'all';
         if ( ( $visibility === 'desktop' && wp_is_mobile() ) || ( $visibility === 'mobile' && !wp_is_mobile() ) ) return;
         $this->render_banner_html($settings);
     }
+
     public function display_banner_location_2() {
-        $settings = get_option( 'gateway_coupon_assistant_settings', [] ); if ( empty( $settings['location_2_enabled'] ) ) return;
+        $settings = get_option( GWCPA_OPTION_NAME, [] ); 
+        if ( empty( $settings['location_2_enabled'] ) ) return;
         $visibility = isset($settings['location_2_visibility']) ? $settings['location_2_visibility'] : 'all';
         if ( ( $visibility === 'desktop' && wp_is_mobile() ) || ( $visibility === 'mobile' && !wp_is_mobile() ) ) return;
         if (is_checkout()) { $this->render_banner_html($settings); }
     }
+
     public function display_banner_location_3() {
-        $settings = get_option( 'gateway_coupon_assistant_settings', [] ); if ( empty( $settings['location_3_enabled'] ) ) return;
+        $settings = get_option( GWCPA_OPTION_NAME, [] ); 
+        if ( empty( $settings['location_3_enabled'] ) ) return;
         $visibility = isset($settings['location_3_visibility']) ? $settings['location_3_visibility'] : 'all';
         if ( ( $visibility === 'desktop' && wp_is_mobile() ) || ( $visibility === 'mobile' && !wp_is_mobile() ) ) return;
         if (is_cart()) { $this->render_banner_html($settings); }
@@ -137,9 +144,9 @@ class GWCPA_Frontend {
         $accent_color = isset($settings['accent_color']) ? sanitize_hex_color($settings['accent_color']) : '#f2bf1a';
 
         if ($template === 'style3') {
-            $coupon_code_html = sprintf( "<span class='gwcpa-copy-trigger' data-coupon-code='%s' style='background-color: %s; color: %s; padding: 2px 8px; margin: 0 5px; border-radius: 4px; cursor: pointer; font-family: monospace; display: inline-block;'>%s</span>", esc_attr($coupon_code), esc_attr($text_color), esc_attr($primary_color), esc_html($coupon_code));
+            $coupon_code_html = sprintf( "<a href='#' class='gwcpa-apply-coupon-trigger' data-coupon-code='%s' style='background-color: %s; color: %s; padding: 2px 8px; margin: 0 5px; border-radius: 4px; cursor: pointer; display: inline-block; text-decoration: none;'>%s</a>", esc_attr($coupon_code), esc_attr($text_color), esc_attr($primary_color), esc_html($coupon_code));
         } else {
-            $coupon_code_html = sprintf( "<span class='gwcpa-copy-trigger' data-coupon-code='%s' style='cursor: pointer; font-weight: bold; border: 1px dashed; padding: 2px 6px; border-radius: 4px;'>%s</span>", esc_attr($coupon_code), esc_html($coupon_code));
+            $coupon_code_html = sprintf( "<a href='#' class='gwcpa-apply-coupon-trigger' data-coupon-code='%s' style='cursor: pointer; font-weight: bold; border: 1px dashed; padding: 2px 6px; border-radius: 4px; text-decoration: none;'>%s</a>", esc_attr($coupon_code), esc_html($coupon_code));
         }
         
         $gateway_names_styled = ($template === 'style3') ? sprintf( "<strong style='color: %s;'>%s</strong>", esc_attr($accent_color), esc_html($gateway_names)) : '<strong>'.esc_html($gateway_names).'</strong>';
@@ -152,10 +159,10 @@ class GWCPA_Frontend {
         
         echo '<div class="gwcpa-banner-wrapper" style="margin: 20px 0; clear:both;">';
         if ($template === 'style1') {
-            printf( '<div style="background-color: %s; color: %s; padding: 12px 20px; border-radius: 8px; font-family: sans-serif; font-size: 15px;">%s</div>', esc_attr($primary_color), esc_attr($text_color), wp_kses_post($message) );
+            printf( '<div style="background-color: %s; color: %s; padding: 12px 20px; border-radius: 8px; font-size: 15px;">%s</div>', esc_attr($primary_color), esc_attr($text_color), wp_kses_post($message) );
         }
         if ($template === 'style2') {
-            printf( '<div style="border: 2px solid %s; border-radius: 8px; padding: 20px; text-align: center; font-family: sans-serif; background-color: #f7f7f7;"><p style="font-size: 16px; margin: 0; color: #333;">%s</p></div>', esc_attr($primary_color), wp_kses_post($message) );
+            printf( '<div style="border: 2px solid %s; border-radius: 8px; padding: 20px; text-align: center; background-color: #f7f7f7;"><p style="font-size: 16px; margin: 0; color: #333;">%s</p></div>', esc_attr($primary_color), wp_kses_post($message) );
         }
         if ($template === 'style3') {
              printf( '<div style="background-color: %s; color: %s; padding: 10px 15px; border-radius: 6px; font-size: 14px; line-height: 1.8; text-align: center;">%s</div>', esc_attr($primary_color), esc_attr($text_color), wp_kses_post($message) );
@@ -164,36 +171,19 @@ class GWCPA_Frontend {
     }
 
     public function enqueue_assets() {
-    if ( is_cart() || is_checkout() ) {
-        
-        $script_handle = 'gwcpa-clipboard-js'; 
-
-        wp_enqueue_script(
-            $script_handle, 
-            GWCPA_PLUGIN_URL . 'assets/js/gwcpa-clipboard-handler.js', 
-            ['jquery'], 
-            GWCPA_VERSION, 
-            true
-        );
-
-        wp_localize_script(
-            $script_handle,
-            'gwcpa_clipboard_vars', 
-            array(
-                'copied' => esc_html__( 'Copied!', 'gateway-coupon-assistant' ),
-                'error'  => esc_html__( 'Copy Error!', 'gateway-coupon-assistant' ),
-            )
-        );
+        if ( is_cart() || is_checkout() ) {
+            $script_handle = 'gwcpa-auto-apply-js'; 
+            wp_enqueue_script( $script_handle, GWCPA_PLUGIN_URL . 'assets/js/gwcpa-auto-apply.js', ['jquery', 'wc-cart-fragments'], GWCPA_VERSION, true );
+            wp_localize_script( $script_handle, 'gwcpa_ajax_vars', array(
+                'ajax_url'      => admin_url( 'admin-ajax.php' ),
+                'nonce'         => wp_create_nonce( 'gwcpa-nonce' ),
+                'applying_text' => esc_html__( 'Applying...', 'gateway-coupon-assistant' ),
+                'applied_text'  => esc_html__( 'Applied!', 'gateway-coupon-assistant' ),
+                'error_text'    => esc_html__( 'Error!', 'gateway-coupon-assistant' ),
+            ));
+        }
+        if ( is_checkout() ) {
+            wp_enqueue_script('gwcpa-checkout-validation-js', GWCPA_PLUGIN_URL . 'assets/js/checkout-validation.js', ['jquery'], GWCPA_VERSION, true);
+        }
     }
-
-    if ( is_checkout() ) {
-        wp_enqueue_script(
-            'gwcpa-checkout-validation-js', 
-            GWCPA_PLUGIN_URL . 'assets/js/checkout-validation.js', 
-            ['jquery'], 
-            GWCPA_VERSION, 
-            true
-        );
-    }
-}
 }

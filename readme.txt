@@ -2,7 +2,7 @@
 Contributors: aminh19
 Tags: payment gateway coupon, woocommerce discount, gateway specific discount, conditional coupon, marketing
 Tested up to: 6.8
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -93,6 +93,9 @@ The plugin intelligently re-validates the cart. If the new payment method is not
 3. Example of a promotional banner on the checkout page.
 
 == Changelog ==
+
+= 1.2.0 =
+*   Enhancement: Users can now apply coupon codes directly from the promotional banner with just one click.
 
 = 1.1.0 =
 *   **New Feature:** Added a "Discount Cap" field for **"Percentage discount"** type coupons. You can now set a maximum discount amount to prevent excessive discounts.
