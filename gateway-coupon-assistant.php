@@ -3,8 +3,12 @@
  * Plugin Name:       Gateway Coupon Assistant
  * Plugin URI:        https://wordpress.org/plugins/gateway-coupon-assistant/
  * Description:       Create and manage WooCommerce coupons that are only valid for specific payment gateways. Display promotional banners to boost sales.
- * Version:           1.2.0 
- * Requires Plugins: woocommerce
+ * Version:           1.3.0
+ * Requires Plugins:  woocommerce
+ * Requires at least: 6.0
+ * Tested up to:      7.1
+ * WC requires at least: 8.0
+ * WC tested up to:   11.1.0
  * Author:            amin hosseini
  * Author URI:        https://profiles.wordpress.org/aminh19/
  * License:           GPL v2 or later
@@ -12,13 +16,22 @@
  * Domain Path:       /languages
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
-define( 'GWCPA_VERSION', '1.2.0' );
+define( 'GWCPA_VERSION', '1.3.0' );
 define( 'GWCPA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GWCPA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GWCPA_META_KEY', '_gwcpa_payment_gateways' );
 define( 'GWCPA_OPTION_NAME', 'gateway_coupon_assistant_settings' );
+
+add_action( 'before_woocommerce_init', function() {
+    if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+    }
+} );
 
 function gwcpa_run_plugin() {
     if ( ! class_exists( 'WooCommerce' ) ) {
@@ -26,11 +39,11 @@ function gwcpa_run_plugin() {
         return;
     }
 
-    require_once GWCPA_PLUGIN_DIR . 'includes/class-gwcpa-admin.php'; 
-    require_once GWCPA_PLUGIN_DIR . 'includes/class-gwcpa-frontend.php'; 
+    require_once GWCPA_PLUGIN_DIR . 'includes/class-gwcpa-admin.php';
+    require_once GWCPA_PLUGIN_DIR . 'includes/class-gwcpa-frontend.php';
 
-    new GWCPA_Admin(); 
-    new GWCPA_Frontend(); 
+    new GWCPA_Admin();
+    new GWCPA_Frontend();
 }
 add_action( 'plugins_loaded', 'gwcpa_run_plugin', 10 );
 

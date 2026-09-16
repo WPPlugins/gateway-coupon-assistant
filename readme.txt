@@ -1,9 +1,10 @@
 === Gateway Coupon Assistant ===
 Contributors: aminh19
-Tags: payment gateway coupon, woocommerce discount, gateway specific discount, conditional coupon, marketing
-Tested up to: 6.8
-Stable tag: 1.2.0
-Requires PHP: 7.4
+Tags: woocommerce, coupon, payment gateway, discount, marketing
+Requires at least: 6.0
+Tested up to: 7.1
+Stable tag: 1.3.0
+Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,18 +95,18 @@ The plugin intelligently re-validates the cart. If the new payment method is not
 
 == Changelog ==
 
+= 1.3.0 =
+* Feature: Added full compatibility with WooCommerce Cart and Checkout Blocks (Gutenberg).
+* Enhancement: Synchronized coupon application with the WooCommerce Block Store API.
+* Tweak: Declared compatibility with WordPress 7.1 and WooCommerce 11.1.0.
+* Tweak: Cleaned and standardized code structure.
+
 = 1.2.0 =
-*   Enhancement: Users can now apply coupon codes directly from the promotional banner with just one click.
+* Enhancement: Improved the functionality of the promotional banner with a "Click to Apply" feature for coupon codes.
 
 = 1.1.0 =
-*   **New Feature:** Added a "Discount Cap" field for **"Percentage discount"** type coupons. You can now set a maximum discount amount to prevent excessive discounts.
-*   **Enhancement:** The "Discount Cap" field is conveniently located in the "Gateway Restriction" tab.
-*   **Enhancement:** The field is context-aware and only appears when the "Percentage discount" type is selected in the "General" tab.
+* New Feature: Added a "Discount Cap" field for "Percentage discount" type coupons.
+* Enhancement: The field is context-aware and only appears when the "Percentage discount" type is selected.
 
 = 1.0.0 =
-*   Initial release.
-
-== Upgrade Notice ==
-
-= 1.1.0 =
-*   This version introduces a new feature: Discount Cap for "Percentage discount" coupons. No action is required after updating
+* Initial release.
