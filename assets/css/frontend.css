@@ -1,0 +1,8 @@
+@media (max-width: 767px) {
+    .gwcpa-visibility-desktop { display: none; }
+}
+@media (min-width: 768px) {
+    .gwcpa-visibility-mobile { display: none; }
+}
+.gwcpa-applied { opacity: 0.6; cursor: default; }
+.gwcpa-loading { cursor: progress; }

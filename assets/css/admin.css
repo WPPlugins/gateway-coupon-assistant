@@ -1,0 +1,15 @@
+.gwcpa-settings-wrap .tab-content {
+	display: none;
+}
+
+.gwcpa-settings-wrap .tab-content.active {
+	display: block;
+}
+
+.gwcpa-settings-wrap .form-table th {
+	padding-inline-start: 0;
+}
+
+.gwcpa-settings-wrap .form-table {
+	margin-top: 0;
+}

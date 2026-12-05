@@ -3,8 +3,8 @@ Contributors: aminh19
 Tags: woocommerce, coupon, payment gateway, discount, marketing
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 1.3.0
-Requires PHP: 7.2
+Stable tag: 1.3.1
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,10 @@ The plugin intelligently re-validates the cart. If the new payment method is not
 3. Example of a promotional banner on the checkout page.
 
 == Changelog ==
+
+= 1.3.1 =
+* Feature: Restrict coupons to selected users with searchable usernames.
+* Bug fixes and various improvements.
 
 = 1.3.0 =
 * Feature: Added full compatibility with WooCommerce Cart and Checkout Blocks (Gutenberg).

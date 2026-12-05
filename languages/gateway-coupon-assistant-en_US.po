@@ -1,18 +1,284 @@
-# English (United States) translations for gateway-coupon-assistant
-# Copyright (C) 2023 Your Name
 msgid ""
 msgstr ""
-"Project-Id-Version: gateway-coupon-assistant 1.0.0\n"
+"Project-Id-Version: Gateway Coupon Assistant 1.3.1\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
+"PO-Revision-Date: 2026-12-05 00:00+0330\n"
+"Last-Translator: amin hosseini\n"
 "Language-Team: \n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: includes/class-gca-admin.php:16
+#: gateway-coupon-assistant.php:56
+msgid "Gateway Coupon Assistant plugin requires WooCommerce to be installed and active."
+msgstr "Gateway Coupon Assistant plugin requires WooCommerce to be installed and active."
+
+#: includes/class-gwcpa-admin.php:20
 msgid "Gateway Restriction"
 msgstr "Gateway Restriction"
+
+#: includes/class-gwcpa-admin.php:36
+msgid "Please save the coupon first to set restrictions."
+msgstr "Please save the coupon first to set restrictions."
+
+#: includes/class-gwcpa-admin.php:56
+msgid "Allowed Payment Gateways"
+msgstr "Allowed Payment Gateways"
+
+#: includes/class-gwcpa-admin.php:57
+msgid "This coupon will only be valid for the selected gateways. Leave empty for no restriction."
+msgstr "This coupon will only be valid for the selected gateways. Leave empty for no restriction."
+
+#: includes/class-gwcpa-admin.php:65
+msgid "Select one or more gateways..."
+msgstr "Select one or more gateways..."
+
+#: includes/class-gwcpa-admin.php:94
+msgid "Discount Cap"
+msgstr "Discount Cap"
+
+#: includes/class-gwcpa-admin.php:95
+msgid "No limit"
+msgstr "No limit"
+
+#: includes/class-gwcpa-admin.php:96
+msgid "Set a maximum discount amount for this percentage coupon. Leave blank for no limit."
+msgstr "Set a maximum discount amount for this percentage coupon. Leave blank for no limit."
+
+#: includes/class-gwcpa-admin.php:168
+msgid "Coupon Gateway Settings"
+msgstr "Coupon Gateway Settings"
+
+#: includes/class-gwcpa-admin.php:168
+msgid "Gateway Coupons"
+msgstr "Gateway Coupons"
+
+#: includes/class-gwcpa-admin.php:181
+msgid "Main Banner Content"
+msgstr "Main Banner Content"
+
+#: includes/class-gwcpa-admin.php:182
+msgid "Banner Display Locations"
+msgstr "Banner Display Locations"
+
+#: includes/class-gwcpa-admin.php:183
+msgid "Error Message Settings"
+msgstr "Error Message Settings"
+
+#: includes/class-gwcpa-admin.php:184
+msgid "About & Support"
+msgstr "About & Support"
+
+#: includes/class-gwcpa-admin.php:206
+msgid "Banner Message Without Gateway Restrictions"
+msgstr "Banner Message Without Gateway Restrictions"
+
+#: includes/class-gwcpa-admin.php:212 includes/class-gwcpa-frontend.php:417
+msgid "Get {coupon_amount} OFF with code {coupon_code}."
+msgstr "Get {coupon_amount} OFF with code {coupon_code}."
+
+#: includes/class-gwcpa-admin.php:218
+msgid "Coupon Code to Display"
+msgstr "Coupon Code to Display"
+
+#: includes/class-gwcpa-admin.php:224
+msgid "Enter the coupon code you want to display in the banner."
+msgstr "Enter the coupon code you want to display in the banner."
+
+#: includes/class-gwcpa-admin.php:230
+msgid "Custom Banner Message"
+msgstr "Custom Banner Message"
+
+#: includes/class-gwcpa-admin.php:236
+msgid "Use the shortcodes: <code>{gateway_names}</code>, <code>{coupon_amount}</code>, and <code>{coupon_code}</code>."
+msgstr "Use the shortcodes: <code>{gateway_names}</code>, <code>{coupon_amount}</code>, and <code>{coupon_code}</code>."
+
+#: includes/class-gwcpa-admin.php:237 includes/class-gwcpa-frontend.php:410
+msgid "Get {coupon_amount} OFF with code {coupon_code} when you pay with {gateway_names}."
+msgstr "Get {coupon_amount} OFF with code {coupon_code} when you pay with {gateway_names}."
+
+#: includes/class-gwcpa-admin.php:243
+msgid "Banner Template"
+msgstr "Banner Template"
+
+#: includes/class-gwcpa-admin.php:250
+msgid "Style 1 - Classic"
+msgstr "Style 1 - Classic"
+
+#: includes/class-gwcpa-admin.php:251
+msgid "Style 2 - Modern"
+msgstr "Style 2 - Modern"
+
+#: includes/class-gwcpa-admin.php:252
+msgid "Style 3 - Flat"
+msgstr "Style 3 - Flat"
+
+#: includes/class-gwcpa-admin.php:257
+msgid "Primary Background Color"
+msgstr "Primary Background Color"
+
+#: includes/class-gwcpa-admin.php:258
+msgid "Primary Text Color"
+msgstr "Primary Text Color"
+
+#: includes/class-gwcpa-admin.php:259
+msgid "Accent Color"
+msgstr "Accent Color"
+
+#: includes/class-gwcpa-admin.php:259
+msgid "Used for highlighting parts like the gateway name in \"Style 3 - Flat\"."
+msgstr "Used for highlighting parts like the gateway name in \"Style 3 - Flat\"."
+
+#: includes/class-gwcpa-admin.php:264
+msgid "1. Above payment gateways"
+msgstr "1. Above payment gateways"
+
+#: includes/class-gwcpa-admin.php:264 includes/class-gwcpa-admin.php:267
+msgid "(Checkout page)"
+msgstr "(Checkout page)"
+
+#: includes/class-gwcpa-admin.php:265 includes/class-gwcpa-admin.php:268
+#: includes/class-gwcpa-admin.php:271
+msgid "Device Visibility"
+msgstr "Device Visibility"
+
+#: includes/class-gwcpa-admin.php:265 includes/class-gwcpa-admin.php:268
+#: includes/class-gwcpa-admin.php:271
+msgid "All Devices"
+msgstr "All Devices"
+
+#: includes/class-gwcpa-admin.php:265 includes/class-gwcpa-admin.php:268
+#: includes/class-gwcpa-admin.php:271
+msgid "Desktop Only"
+msgstr "Desktop Only"
+
+#: includes/class-gwcpa-admin.php:265 includes/class-gwcpa-admin.php:268
+#: includes/class-gwcpa-admin.php:271
+msgid "Mobile Only"
+msgstr "Mobile Only"
+
+#: includes/class-gwcpa-admin.php:267
+msgid "2. Below coupon field"
+msgstr "2. Below coupon field"
+
+#: includes/class-gwcpa-admin.php:270
+msgid "3. Above cart totals"
+msgstr "3. Above cart totals"
+
+#: includes/class-gwcpa-admin.php:270
+msgid "(Cart page)"
+msgstr "(Cart page)"
+
+#: includes/class-gwcpa-admin.php:278
+msgid "Error Message Text"
+msgstr "Error Message Text"
+
+#: includes/class-gwcpa-admin.php:284
+msgid "Use the shortcodes <code>{coupon_code}</code> and <code>{gateway_names}</code>."
+msgstr "Use the shortcodes <code>{coupon_code}</code> and <code>{gateway_names}</code>."
+
+#: includes/class-gwcpa-admin.php:285 includes/class-gwcpa-frontend.php:171
+msgid "Sorry, the coupon code {coupon_code} is only valid for payment with {gateway_names}."
+msgstr "Sorry, the coupon code {coupon_code} is only valid for payment with {gateway_names}."
+
+#: includes/class-gwcpa-admin.php:424
+msgid "How to Use This Plugin"
+msgstr "How to Use This Plugin"
+
+#: includes/class-gwcpa-admin.php:426
+msgid "This plugin allows you to create special marketing campaigns by restricting coupons to specific payment gateways. Here is the simple workflow:"
+msgstr "This plugin allows you to create special marketing campaigns by restricting coupons to specific payment gateways. Here is the simple workflow:"
+
+#: includes/class-gwcpa-admin.php:428
+msgid "Go to WooCommerce > Coupons and create or edit a coupon."
+msgstr "Go to WooCommerce > Coupons and create or edit a coupon."
+
+#: includes/class-gwcpa-admin.php:430
+msgid "In the \"Gateway Restriction\" tab, select the payment gateways for which this coupon should be valid."
+msgstr "In the \"Gateway Restriction\" tab, select the payment gateways for which this coupon should be valid."
+
+#: includes/class-gwcpa-admin.php:432
+msgid "In the settings on this page, configure the promotional banner to inform your customers about this special offer."
+msgstr "In the settings on this page, configure the promotional banner to inform your customers about this special offer."
+
+#: includes/class-gwcpa-admin.php:434
+msgid "About the Creators"
+msgstr "About the Creators"
+
+#: includes/class-gwcpa-admin.php:436
+msgid "Developer:"
+msgstr "Developer:"
+
+#: includes/class-gwcpa-admin.php:438
+msgid "amin hosseini"
+msgstr "amin hosseini"
+
+#: includes/class-gwcpa-admin.php:440 includes/class-gwcpa-admin.php:446
+msgid "Visit Website"
+msgstr "Visit Website"
+
+#: includes/class-gwcpa-admin.php:442
+msgid "Designer:"
+msgstr "Designer:"
+
+#: includes/class-gwcpa-admin.php:444
+msgid "javad darvishi"
+msgstr "javad darvishi"
+
+#: includes/class-gwcpa-admin.php:448
+msgid "Enjoying the plugin?"
+msgstr "Enjoying the plugin?"
+
+#: includes/class-gwcpa-admin.php:450
+msgid "Please leave us a rating!"
+msgstr "Please leave us a rating!"
+
+#: includes/class-gwcpa-admin.php:452
+msgid "Designed with"
+msgstr "Designed with"
+
+#: includes/class-gwcpa-admin.php:454
+msgid "by nooghteh.ir"
+msgstr "by nooghteh.ir"
+
+#: includes/class-gwcpa-frontend.php:184 includes/class-gwcpa-frontend.php:406
+msgctxt "gateway separator"
+msgid "or"
+msgstr "or"
+
+#: includes/class-gwcpa-frontend.php:473
+msgid "Applying..."
+msgstr "Applying..."
+
+#: includes/class-gwcpa-frontend.php:474
+msgid "Applied!"
+msgstr "Applied!"
+
+#: includes/class-gwcpa-frontend.php:475
+msgid "Unable to apply this coupon. Check its conditions and try again."
+msgstr "Unable to apply this coupon. Check its conditions and try again."
+
+#: includes/class-gwcpa-admin.php:83
+msgid "Allowed Usernames"
+msgstr "Allowed Usernames"
+
+#: includes/class-gwcpa-admin.php:148 includes/class-gwcpa-admin.php:155
+msgid "User restrictions were not saved because one or more usernames do not exist. The previous user restriction has been kept."
+msgstr "User restrictions were not saved because one or more usernames do not exist. The previous user restriction has been kept."
+
+#: includes/class-gwcpa-frontend.php:111
+msgid "Please log in to the account assigned to this coupon."
+msgstr "Please log in to the account assigned to this coupon."
+
+#: includes/class-gwcpa-frontend.php:115
+msgid "This coupon is not assigned to your account."
+msgstr "This coupon is not assigned to your account."
+
+msgid "No restrictions"
+msgstr "No restrictions"
+
+msgid "Type at least 3 characters to search usernames. Only the selected logged-in users can use this coupon. Leave empty for no restrictions."
+msgstr "Type at least 3 characters to search usernames. Only the selected logged-in users can use this coupon. Leave empty for no restrictions."

@@ -1,284 +1,285 @@
-# Persian (Iran) translations for Coupon Gateway Assistant
-# Copyright (C) 2025 amin hosseini
 msgid ""
 msgstr ""
-"Project-Id-Version: gateway-coupon-assistant 1.0.0\n"
+"Project-Id-Version: Gateway Coupon Assistant 1.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gateway-coupon-assistant\n"
 "POT-Creation-Date: 2024-01-01 10:00+0000\n"
-"PO-Revision-Date: 2025-10-20 20:39+0330\n"
-"Last-Translator: \n"
+"PO-Revision-Date: 2026-12-05 00:00+0330\n"
+"Last-Translator: amin hosseini\n"
 "Language-Team: \n"
 "Language: fa_IR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: gateway-coupon-assistant.php
-msgid "Gateway Coupon Assistant"
-msgstr "کوپن یار درگاه"
-
-#: gateway-coupon-assistant.php
-msgid "Create and manage WooCommerce coupons that are only valid for specific payment gateways. Display promotional banners to boost sales."
-msgstr "ایجاد کوپن‌های تخفیف برای درگاه‌های پرداخت خاص و نمایش بنرهای تبلیغاتی هوشمند با اعتبارسنجی."
-
-#: gateway-coupon-assistant.php:40
+#: gateway-coupon-assistant.php:56
 msgid "Gateway Coupon Assistant plugin requires WooCommerce to be installed and active."
 msgstr "افزونه دستیار کوپن درگاه برای اجرا به نصب و فعال بودن ووکامرس نیاز دارد."
 
-#: includes/class-gwcpa-admin.php:18
+#: includes/class-gwcpa-admin.php:20
 msgid "Gateway Restriction"
 msgstr "محدودیت درگاه"
 
-#: includes/class-gwcpa-admin.php:27
-msgid "Please save the coupon first to set gateway restrictions."
-msgstr "لطفاً ابتدا کوپن را ذخیره کنید تا بتوانید محدودیت درگاه را تنظیم نمایید."
+#: includes/class-gwcpa-admin.php:36
+msgid "Please save the coupon first to set restrictions."
+msgstr "لطفاً ابتدا کوپن را ذخیره کنید تا بتوانید محدودیت‌ها را تنظیم کنید."
 
-#: includes/class-gwcpa-admin.php:34
+#: includes/class-gwcpa-admin.php:56
 msgid "Allowed Payment Gateways"
 msgstr "درگاه‌های پرداخت مجاز"
 
-#: includes/class-gwcpa-admin.php:35
+#: includes/class-gwcpa-admin.php:57
 msgid "This coupon will only be valid for the selected gateways. Leave empty for no restriction."
 msgstr "این کوپن فقط برای درگاه‌های انتخاب شده معتبر خواهد بود. برای عدم محدودیت، خالی بگذارید."
 
-#: includes/class-gwcpa-admin.php:38
+#: includes/class-gwcpa-admin.php:65
 msgid "Select one or more gateways..."
 msgstr "یک یا چند درگاه را انتخاب کنید..."
 
-#: includes/class-gwcpa-admin.php:62
+#: includes/class-gwcpa-admin.php:94
+msgid "Discount Cap"
+msgstr "سقف تخفیف"
+
+#: includes/class-gwcpa-admin.php:95
+msgid "No limit"
+msgstr "بدون محدودیت"
+
+#: includes/class-gwcpa-admin.php:96
+msgid "Set a maximum discount amount for this percentage coupon. Leave blank for no limit."
+msgstr "یک سقف مبلغ برای این کوپن درصدی تعیین کنید. برای عدم محدودیت، خالی بگذارید."
+
+#: includes/class-gwcpa-admin.php:168
 msgid "Coupon Gateway Settings"
 msgstr "تنظیمات دستیار کوپن درگاه"
 
-#: includes/class-gwcpa-admin.php:63
+#: includes/class-gwcpa-admin.php:168
 msgid "Gateway Coupons"
 msgstr "کوپن یار درگاه"
 
-#: includes/class-gwcpa-admin.php:78
+#: includes/class-gwcpa-admin.php:181
 msgid "Main Banner Content"
 msgstr "محتوای اصلی بنر"
 
-#: includes/class-gwcpa-admin.php:79
+#: includes/class-gwcpa-admin.php:182
 msgid "Banner Display Locations"
 msgstr "مکان‌های نمایش بنر"
 
-#: includes/class-gwcpa-admin.php:80
+#: includes/class-gwcpa-admin.php:183
 msgid "Error Message Settings"
 msgstr "تنظیمات پیام خطا"
 
-#: includes/class-gwcpa-admin.php:81
+#: includes/class-gwcpa-admin.php:184
 msgid "About & Support"
 msgstr "درباره ما و پشتیبانی"
 
-#: includes/class-gwcpa-admin.php:87
+#: includes/class-gwcpa-admin.php:206
+msgid "Banner Message Without Gateway Restrictions"
+msgstr "متن بنر بدون محدودیت درگاه"
+
+#: includes/class-gwcpa-admin.php:212 includes/class-gwcpa-frontend.php:417
+msgid "Get {coupon_amount} OFF with code {coupon_code}."
+msgstr "با کد {coupon_code} از {coupon_amount} تخفیف بهره‌مند شوید."
+
+#: includes/class-gwcpa-admin.php:218
 msgid "Coupon Code to Display"
 msgstr "کد تخفیف برای نمایش"
 
-#: includes/class-gwcpa-admin.php:87
+#: includes/class-gwcpa-admin.php:224
 msgid "Enter the coupon code you want to display in the banner."
 msgstr "کد تخفیفی که می‌خواهید در بنر نمایش داده شود را وارد کنید."
 
-#: includes/class-gwcpa-admin.php:88
+#: includes/class-gwcpa-admin.php:230
 msgid "Custom Banner Message"
 msgstr "پیام سفارشی بنر"
 
-#: includes/class-gwcpa-admin.php:88
+#: includes/class-gwcpa-admin.php:236
 msgid "Use the shortcodes: <code>{gateway_names}</code>, <code>{coupon_amount}</code>, and <code>{coupon_code}</code>."
 msgstr "از کدهای کوتاه <code>{gateway_names}</code>, <code>{coupon_amount}</code> و <code>{coupon_code}</code> استفاده کنید."
 
-#: includes/class-gwcpa-admin.php:88
+#: includes/class-gwcpa-admin.php:237 includes/class-gwcpa-frontend.php:410
 msgid "Get {coupon_amount} OFF with code {coupon_code} when you pay with {gateway_names}."
 msgstr "برای دریافت {coupon_amount} تخفیف با کد {coupon_code}، از درگاه {gateway_names} استفاده کنید."
 
-#: includes/class-gwcpa-admin.php:89
+#: includes/class-gwcpa-admin.php:243
 msgid "Banner Template"
 msgstr "قالب نمایش بنر"
 
-#: includes/class-gwcpa-admin.php:89
+#: includes/class-gwcpa-admin.php:250
 msgid "Style 1 - Classic"
 msgstr "طرح ۱ - کلاسیک"
 
-#: includes/class-gwcpa-admin.php:89
+#: includes/class-gwcpa-admin.php:251
 msgid "Style 2 - Modern"
 msgstr "طرح ۲ - مدرن"
 
-#: includes/class-gwcpa-admin.php:89
+#: includes/class-gwcpa-admin.php:252
 msgid "Style 3 - Flat"
 msgstr "طرح ۳ - فلت"
 
-#: includes/class-gwcpa-admin.php:90
+#: includes/class-gwcpa-admin.php:257
 msgid "Primary Background Color"
 msgstr "رنگ اصلی پس‌زمینه"
 
-#: includes/class-gwcpa-admin.php:91
+#: includes/class-gwcpa-admin.php:258
 msgid "Primary Text Color"
 msgstr "رنگ متن اصلی"
 
-#: includes/class-gwcpa-admin.php:92
+#: includes/class-gwcpa-admin.php:259
 msgid "Accent Color"
 msgstr "رنگ تاکید (Accent)"
 
-#: includes/class-gwcpa-admin.php:92
+#: includes/class-gwcpa-admin.php:259
 msgid "Used for highlighting parts like the gateway name in \"Style 3 - Flat\"."
 msgstr "برای برجسته کردن بخش‌هایی مانند نام درگاه در \"طرح ۳ - فلت\" استفاده می‌شود."
 
-#: includes/class-gwcpa-admin.php:96
+#: includes/class-gwcpa-admin.php:264
 msgid "1. Above payment gateways"
 msgstr "۱. بالای درگاه‌های پرداخت"
 
-#: includes/class-gwcpa-admin.php:96 includes/class-gwcpa-admin.php:98
+#: includes/class-gwcpa-admin.php:264 includes/class-gwcpa-admin.php:267
 msgid "(Checkout page)"
 msgstr "(صفحه تسویه حساب)"
 
-#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99
-#: includes/class-gwcpa-admin.php:101
+#: includes/class-gwcpa-admin.php:265 includes/class-gwcpa-admin.php:268
+#: includes/class-gwcpa-admin.php:271
 msgid "Device Visibility"
 msgstr "دستگاه‌های نمایش"
 
-#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99
-#: includes/class-gwcpa-admin.php:101
+#: includes/class-gwcpa-admin.php:265 includes/class-gwcpa-admin.php:268
+#: includes/class-gwcpa-admin.php:271
 msgid "All Devices"
 msgstr "همه دستگاه‌ها"
 
-#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99
-#: includes/class-gwcpa-admin.php:101
+#: includes/class-gwcpa-admin.php:265 includes/class-gwcpa-admin.php:268
+#: includes/class-gwcpa-admin.php:271
 msgid "Desktop Only"
 msgstr "فقط دسکتاپ"
 
-#: includes/class-gwcpa-admin.php:97 includes/class-gwcpa-admin.php:99
-#: includes/class-gwcpa-admin.php:101
+#: includes/class-gwcpa-admin.php:265 includes/class-gwcpa-admin.php:268
+#: includes/class-gwcpa-admin.php:271
 msgid "Mobile Only"
 msgstr "فقط موبایل"
 
-#: includes/class-gwcpa-admin.php:98
+#: includes/class-gwcpa-admin.php:267
 msgid "2. Below coupon field"
 msgstr "۲. زیر فیلد کوپن"
 
-#: includes/class-gwcpa-admin.php:100
+#: includes/class-gwcpa-admin.php:270
 msgid "3. Above cart totals"
 msgstr "۳. بالای جمع کل"
 
-#: includes/class-gwcpa-admin.php:100
+#: includes/class-gwcpa-admin.php:270
 msgid "(Cart page)"
 msgstr "(صفحه سبد خرید)"
 
-#: includes/class-gwcpa-admin.php:104
+#: includes/class-gwcpa-admin.php:278
 msgid "Error Message Text"
 msgstr "متن پیام خطا"
 
-#: includes/class-gwcpa-admin.php:104
+#: includes/class-gwcpa-admin.php:284
 msgid "Use the shortcodes <code>{coupon_code}</code> and <code>{gateway_names}</code>."
 msgstr "از کدهای کوتاه <code>{coupon_code}</code> و <code>{gateway_names}</code> استفاده کنید."
 
-#: includes/class-gwcpa-admin.php:104
+#: includes/class-gwcpa-admin.php:285 includes/class-gwcpa-frontend.php:171
 msgid "Sorry, the coupon code {coupon_code} is only valid for payment with {gateway_names}."
 msgstr "متاسفانه کد تخفیف {coupon_code} فقط برای پرداخت با درگاه {gateway_names} معتبر است."
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:424
 msgid "How to Use This Plugin"
 msgstr "راهنمای استفاده از افزونه"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:426
 msgid "This plugin allows you to create special marketing campaigns by restricting coupons to specific payment gateways. Here is the simple workflow:"
-msgstr "این افزونه به شما اجازه می‌دهد با محدود کردن تخفیف‌ها به درگاه‌های پرداخت خاص، کمپین‌های بازاریابی ویژه‌ای ایجاد کنید. مراحل کار به سادگی زیر است:"
+msgstr "این افزونه به شما اجازه می‌دهد با محدود کردن کوپن‌ها به درگاه‌های پرداخت مشخص، کمپین‌های بازاریابی ویژه ایجاد کنید. مراحل کار:"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:428
 msgid "Go to WooCommerce > Coupons and create or edit a coupon."
 msgstr "به مسیر ووکامرس > کوپن‌ یار درگاه بروید و یک کوپن جدید بسازید یا ویرایش کنید."
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:430
 msgid "In the \"Gateway Restriction\" tab, select the payment gateways for which this coupon should be valid."
 msgstr "در تب \"محدودیت درگاه\"، درگاه‌های پرداختی که می‌خواهید این تخفیف برایشان فعال باشد را انتخاب کنید."
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:432
 msgid "In the settings on this page, configure the promotional banner to inform your customers about this special offer."
 msgstr "در تنظیمات همین صفحه، بنر تبلیغاتی را برای اطلاع‌رسانی به مشتریان در مورد این پیشنهاد ویژه، پیکربندی کنید."
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:434
 msgid "About the Creators"
 msgstr "درباره سازندگان"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:436
 msgid "Developer:"
 msgstr "توسعه‌دهنده:"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:438
 msgid "amin hosseini"
 msgstr "امین حسینی"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:440 includes/class-gwcpa-admin.php:446
 msgid "Visit Website"
 msgstr "مشاهده وب‌سایت"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:442
 msgid "Designer:"
 msgstr "طراح:"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:444
 msgid "javad darvishi"
 msgstr "جواد درویشی"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:448
 msgid "Enjoying the plugin?"
 msgstr "از این افزونه لذت می‌برید؟"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:450
 msgid "Please leave us a rating!"
 msgstr "لطفاً به ما امتیاز بدهید!"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:452
 msgid "Designed with"
 msgstr "طراحی شده با"
 
-#: includes/class-gwcpa-admin.php:107
+#: includes/class-gwcpa-admin.php:454
 msgid "by nooghteh.ir"
 msgstr "توسط nooghteh.ir"
 
-#: includes/class-gwcpa-frontend.php:51
+#: includes/class-gwcpa-frontend.php:184 includes/class-gwcpa-frontend.php:406
 msgctxt "gateway separator"
 msgid "or"
 msgstr "یا"
 
-#: includes/class-gca-frontend.php:145
-msgid "Copied!"
-msgstr "کپی شد!"
-
-#: includes/class-gca-frontend.php:146
-msgid "Copy Error!"
-msgstr "خطا در کپی!"
-
-#: includes/class-gwcpa-admin.php:59
-msgid "Discount Cap"
-msgstr "سقف تخفیف"
-
-#: includes/class-gwcpa-admin.php:60
-msgid "No limit"
-msgstr "بدون محدودیت"
-
-#: includes/class-gwcpa-admin.php:61
-msgid "Set a maximum discount amount for this percentage coupon. Leave blank for no limit."
-msgstr "یک سقف مبلغ برای این کوپن درصدی تعیین کنید. برای عدم محدودیت، خالی بگذارید."
-
-#: includes/class-gwcpa-frontend.php:213
+#: includes/class-gwcpa-frontend.php:473
 msgid "Applying..."
 msgstr "در حال اعمال..."
 
-#: includes/class-gwcpa-frontend.php:214
+#: includes/class-gwcpa-frontend.php:474
 msgid "Applied!"
 msgstr "اعمال شد!"
 
-#: includes/class-gwcpa-frontend.php:215
-msgid "Error!"
-msgstr "خطا!"
+#: includes/class-gwcpa-frontend.php:475
+msgid "Unable to apply this coupon. Check its conditions and try again."
+msgstr "اعمال این کوپن ممکن نشد. شرایط استفاده را بررسی کنید و دوباره تلاش کنید."
 
-#: includes/class-gwcpa-frontend.php:21
-msgid "Invalid request."
-msgstr "درخواست نامعتبر است."
+#: includes/class-gwcpa-admin.php:83
+msgid "Allowed Usernames"
+msgstr "نام‌های کاربری مجاز"
 
-#: includes/class-gwcpa-frontend.php:26
-msgid "Coupon code already applied!"
-msgstr "کد تخفیف قبلاً اعمال شده است!"
+#: includes/class-gwcpa-admin.php:148 includes/class-gwcpa-admin.php:155
+msgid "User restrictions were not saved because one or more usernames do not exist. The previous user restriction has been kept."
+msgstr "محدودیت کاربران ذخیره نشد، زیرا یک یا چند نام کاربری وجود ندارد. محدودیت قبلی کاربران حفظ شده است."
 
-#: includes/class-gwcpa-frontend.php:32
-msgid "Coupon applied successfully!"
-msgstr "کوپن با موفقیت اعمال شد!"
+#: includes/class-gwcpa-frontend.php:111
+msgid "Please log in to the account assigned to this coupon."
+msgstr "لطفاً وارد حساب کاربری شوید که این کوپن به آن اختصاص داده شده است."
+
+#: includes/class-gwcpa-frontend.php:115
+msgid "This coupon is not assigned to your account."
+msgstr "این کوپن به حساب کاربری شما اختصاص داده نشده است."
+
+msgid "No restrictions"
+msgstr "بدون محدودیت"
+
+msgid "Type at least 3 characters to search usernames. Only the selected logged-in users can use this coupon. Leave empty for no restrictions."
+msgstr "برای جستجوی نام کاربری حداقل ۳ حرف بنویسید. فقط کاربران انتخاب‌شده پس از ورود می‌توانند از این کوپن استفاده کنند. خالی بودن یعنی بدون محدودیت."
